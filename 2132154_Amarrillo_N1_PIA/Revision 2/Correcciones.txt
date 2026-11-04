@@ -1,0 +1,3 @@
+Se describe como crear los negativos, pero no demuestran que existan suficientes ejemplos 
+anotados en entrenamiento y prueba. presentar cantidades y muestras verificables, excluyan 
+personas de no <<No animales>> evidencien que la calidad térmica permite extraer las firmas. 
