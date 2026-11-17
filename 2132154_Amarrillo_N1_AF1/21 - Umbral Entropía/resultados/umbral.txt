@@ -1,0 +1,2 @@
+Umbral: 126
+Regla: pixel > umbral produce 255; el resto produce 0.

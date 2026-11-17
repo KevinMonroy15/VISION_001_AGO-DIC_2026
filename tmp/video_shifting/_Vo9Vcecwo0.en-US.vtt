@@ -1,0 +1,863 @@
+WEBVTT
+Kind: captions
+Language: en-US
+
+00:00:03.070 --> 00:00:04.930
+So thus far, what
+we have seen is
+
+00:00:04.930 --> 00:00:07.090
+that we can create
+light patterns
+
+00:00:07.090 --> 00:00:10.330
+by using a small number
+of brightness levels
+
+00:00:10.330 --> 00:00:12.470
+or a small number of colors.
+
+00:00:12.470 --> 00:00:16.840
+And then by using these patterns
+in a very strategic way,
+
+00:00:16.840 --> 00:00:19.180
+by constructing
+them, designing them,
+
+00:00:19.180 --> 00:00:21.880
+we can recover the three
+dimensional structure
+
+00:00:21.880 --> 00:00:24.920
+of the scene from a
+small number of images.
+
+00:00:24.920 --> 00:00:26.440
+Now let's take a
+look at what we can
+
+00:00:26.440 --> 00:00:29.640
+do with continuous
+brightness functions.
+
+00:00:29.640 --> 00:00:32.470
+So rather than creating
+these discrete levels,
+
+00:00:32.470 --> 00:00:35.760
+we're going to create
+these smooth functions.
+
+00:00:35.760 --> 00:00:38.180
+So let's take a look at
+this case right here.
+
+00:00:38.180 --> 00:00:42.330
+This method is what we'll
+call intensity ratio.
+
+00:00:42.330 --> 00:00:45.470
+So here is your projected
+pattern right here being
+
+00:00:45.470 --> 00:00:48.710
+shown on this side,
+and let's start
+
+00:00:48.710 --> 00:00:51.900
+with this very simple
+pattern, which is a ramp.
+
+00:00:51.900 --> 00:00:54.500
+So it goes from a large
+value all the way down
+
+00:00:54.500 --> 00:00:57.830
+to zero linearly,
+and let's assume
+
+00:00:57.830 --> 00:01:01.950
+that this is the extent of your
+projector image, so to speak.
+
+00:01:01.950 --> 00:01:05.120
+So these are all the
+columns in your projector,
+
+00:01:05.120 --> 00:01:07.610
+and that width we'll call p.
+
+00:01:07.610 --> 00:01:12.440
+And the main point that we
+want to reemphasize here
+
+00:01:12.440 --> 00:01:16.160
+is that our goal for
+each point in the scene
+
+00:01:16.160 --> 00:01:18.830
+is to find the corresponding xp.
+
+00:01:18.830 --> 00:01:22.550
+Once we know which
+column in the projector
+
+00:01:22.550 --> 00:01:25.220
+illuminated that
+point, we know how
+
+00:01:25.220 --> 00:01:28.290
+to compute the three dimensional
+coordinates of that point.
+
+00:01:28.290 --> 00:01:30.800
+So it's all about finding xp.
+
+00:01:30.800 --> 00:01:34.820
+So now let's say that we project
+this pattern onto the scene.
+
+00:01:34.820 --> 00:01:37.250
+As one would expect,
+you get an image
+
+00:01:37.250 --> 00:01:38.750
+in the camera that
+looks something
+
+00:01:38.750 --> 00:01:41.750
+like this where the
+right side gets darker,
+
+00:01:41.750 --> 00:01:44.000
+left side is brighter.
+
+00:01:44.000 --> 00:01:48.050
+And then we use a second
+pattern, second image,
+
+00:01:48.050 --> 00:01:51.690
+where, essentially, you
+floodlight the image
+
+00:01:51.690 --> 00:01:57.140
+as the intensity is constant
+over the entire projector
+
+00:01:57.140 --> 00:01:58.940
+image, L2.
+
+00:01:58.940 --> 00:02:03.800
+That's the level right here,
+and you get this image.
+
+00:02:03.800 --> 00:02:09.889
+So now let's place both of these
+functions on top of each other.
+
+00:02:09.889 --> 00:02:11.380
+We are going to
+assume for a minute
+
+00:02:11.380 --> 00:02:14.110
+here that there is no other
+source of illumination.
+
+00:02:14.110 --> 00:02:16.220
+There's no ambient
+lighting in this case.
+
+00:02:16.220 --> 00:02:20.260
+So we're just imagining that
+the only source of lighting
+
+00:02:20.260 --> 00:02:22.820
+is the projector itself.
+
+00:02:22.820 --> 00:02:26.560
+So now let's consider
+these two functions.
+
+00:02:26.560 --> 00:02:29.920
+And if you simply divide these
+two functions, L1 divided
+
+00:02:29.920 --> 00:02:33.440
+by L2, You can see that you
+get this function right here,
+
+00:02:33.440 --> 00:02:35.680
+which, again, is a ramp.
+
+00:02:35.680 --> 00:02:38.530
+But the main thing to
+note here it's monotonic,
+
+00:02:38.530 --> 00:02:41.500
+and there's a one to
+one mapping between L1
+
+00:02:41.500 --> 00:02:45.550
+divided by L2 and the
+corresponding xp or column
+
+00:02:45.550 --> 00:02:47.470
+value xp.
+
+00:02:47.470 --> 00:02:48.070
+OK.
+
+00:02:48.070 --> 00:02:49.580
+So now here's what you do.
+
+00:02:49.580 --> 00:02:50.710
+You take a point.
+
+00:02:50.710 --> 00:02:54.850
+And at this point, you measure
+two intensities, one due to L1
+
+00:02:54.850 --> 00:02:59.170
+and the other due to L2, the
+two images that you've captured.
+
+00:02:59.170 --> 00:03:03.610
+And we can say that
+the first intensity I1
+
+00:03:03.610 --> 00:03:07.480
+is equal to some rho times L1.
+
+00:03:07.480 --> 00:03:11.560
+Now, rho is usually
+used to denote
+
+00:03:11.560 --> 00:03:15.470
+the albedo of the surface, the
+reflectance of the surface,
+
+00:03:15.470 --> 00:03:17.560
+but here, again,
+we'll talk about it
+
+00:03:17.560 --> 00:03:20.480
+as being the reflectivity
+of the surface,
+
+00:03:20.480 --> 00:03:24.400
+but it defines reflectance
+in a very loose way
+
+00:03:24.400 --> 00:03:27.490
+because rho also
+depends, in this case,
+
+00:03:27.490 --> 00:03:30.580
+on the surface normal at
+that particular point.
+
+00:03:30.580 --> 00:03:33.040
+Of course, the albedo
+itself or the reflectance
+
+00:03:33.040 --> 00:03:37.900
+itself, it combines all of
+those geometric and material
+
+00:03:37.900 --> 00:03:40.780
+properties together
+but can be seen
+
+00:03:40.780 --> 00:03:44.290
+as a single factor that
+attenuates the light that
+
+00:03:44.290 --> 00:03:47.500
+falls on it, modulates it.
+
+00:03:47.500 --> 00:03:50.080
+So rho is the property
+of that point.
+
+00:03:50.080 --> 00:03:52.150
+rho times the L1
+is the brightness
+
+00:03:52.150 --> 00:03:54.070
+that you end up getting.
+
+00:03:54.070 --> 00:03:55.630
+And then in your
+second image, you
+
+00:03:55.630 --> 00:04:00.040
+have I2, which is
+equal to rho times L2.
+
+00:04:00.040 --> 00:04:02.470
+So what you see here is that
+you've captured these two
+
+00:04:02.470 --> 00:04:04.010
+intensity values.
+
+00:04:04.010 --> 00:04:06.640
+And if you simply
+divide the two,
+
+00:04:06.640 --> 00:04:08.140
+then what you really
+end up getting
+
+00:04:08.140 --> 00:04:12.290
+is L1 divided by L2
+because rho cancels out.
+
+00:04:12.290 --> 00:04:15.400
+So just by dividing
+these two intensities,
+
+00:04:15.400 --> 00:04:20.709
+you can then go in and
+index into L1 by L2.
+
+00:04:20.709 --> 00:04:23.080
+You have that value,
+and that tells you
+
+00:04:23.080 --> 00:04:25.630
+what the corresponding xp is.
+
+00:04:25.630 --> 00:04:27.980
+Once you've done that,
+your problem is solved.
+
+00:04:27.980 --> 00:04:29.650
+You can compute depth.
+
+00:04:29.650 --> 00:04:31.880
+Now, talking about
+continuous functions,
+
+00:04:31.880 --> 00:04:37.120
+here is another method which
+is very popular in factory
+
+00:04:37.120 --> 00:04:40.750
+automation particularly, and
+it's called phase shifting.
+
+00:04:40.750 --> 00:04:42.190
+So here's the idea.
+
+00:04:42.190 --> 00:04:45.610
+Rather than using or
+designing multiple functions,
+
+00:04:45.610 --> 00:04:48.650
+you're basically going
+to use one function,
+
+00:04:48.650 --> 00:04:53.080
+and the idea is to then
+simply shift this function,
+
+00:04:53.080 --> 00:04:56.650
+change the phase of the function
+and capture a set of images
+
+00:04:56.650 --> 00:05:00.045
+and then compute the depth
+at each point in the scene.
+
+00:05:00.045 --> 00:05:01.670
+So the function we're
+going to use here
+
+00:05:01.670 --> 00:05:04.690
+and which is often used
+is the cosine function
+
+00:05:04.690 --> 00:05:06.920
+or the sine function right here.
+
+00:05:06.920 --> 00:05:10.450
+So this cosine function is
+being shown with respect
+
+00:05:10.450 --> 00:05:16.000
+to xp, which, as we know, is
+the position of the column
+
+00:05:16.000 --> 00:05:17.680
+in the projected image.
+
+00:05:17.680 --> 00:05:22.840
+And let's say that the extent
+of your projector image is P.
+
+00:05:22.840 --> 00:05:25.390
+So we're going to make
+a cosine function have
+
+00:05:25.390 --> 00:05:28.160
+a period equal to P right here.
+
+00:05:28.160 --> 00:05:31.570
+And cosine function has
+an average value of b,
+
+00:05:31.570 --> 00:05:35.380
+and it has an
+amplitude of b as well.
+
+00:05:35.380 --> 00:05:38.290
+Now, we know that in
+a general scene where
+
+00:05:38.290 --> 00:05:41.500
+you have some sort of
+ambient illumination,
+
+00:05:41.500 --> 00:05:43.990
+you're also going to have
+some ambient light fall
+
+00:05:43.990 --> 00:05:47.770
+on each point in
+the scene, and so we
+
+00:05:47.770 --> 00:05:50.050
+are going to say that
+the ambient light that
+
+00:05:50.050 --> 00:05:54.720
+falls onto the point
+of concern to us is a.
+
+00:05:54.720 --> 00:05:57.880
+This ambient light is going
+to change from point to point,
+
+00:05:57.880 --> 00:06:01.030
+but if we can solve
+this for a single point
+
+00:06:01.030 --> 00:06:02.980
+and treat it as an
+unknown, then we
+
+00:06:02.980 --> 00:06:05.230
+can do the same for
+all other points.
+
+00:06:05.230 --> 00:06:07.180
+So let's say that that's a.
+
+00:06:07.180 --> 00:06:10.810
+So now the illumination
+of this scene point
+
+00:06:10.810 --> 00:06:17.450
+can be written as L1 xp, which
+is what we are interested in,
+
+00:06:17.450 --> 00:06:19.670
+the projected column
+that's illuminating
+
+00:06:19.670 --> 00:06:23.750
+this point equal to
+a, the ambient light,
+
+00:06:23.750 --> 00:06:27.980
+plus b, which is the average
+value of your cosine function,
+
+00:06:27.980 --> 00:06:33.510
+plus b cosine 2pi xp divided
+by P, the period right here.
+
+00:06:33.510 --> 00:06:35.780
+So that's what we throw
+out the first time,
+
+00:06:35.780 --> 00:06:38.490
+and we capture this
+image right here.
+
+00:06:38.490 --> 00:06:40.850
+So if you look at
+this point right here,
+
+00:06:40.850 --> 00:06:44.810
+it produces an
+intensity I1, let's say,
+
+00:06:44.810 --> 00:06:49.490
+at location xc, yc, which is
+equal to its reflectivity.
+
+00:06:49.490 --> 00:06:51.650
+We talked about
+this earlier, rho.
+
+00:06:51.650 --> 00:06:54.770
+It's not just the
+reflectance or albedo.
+
+00:06:54.770 --> 00:06:59.030
+It's some mixture of the
+albedo and the effect
+
+00:06:59.030 --> 00:07:00.540
+of the surface normal.
+
+00:07:00.540 --> 00:07:03.710
+So that's rho times
+a due to the ambient
+
+00:07:03.710 --> 00:07:09.020
+illumination plus rho
+times b, the average value
+
+00:07:09.020 --> 00:07:12.080
+of your cosine
+function, plus rho times
+
+00:07:12.080 --> 00:07:17.300
+b cosine 2 pi xp divided
+by P. Remember that what
+
+00:07:17.300 --> 00:07:19.410
+is of interest to us is xp.
+
+00:07:19.410 --> 00:07:21.560
+That's all we need
+to find, but we
+
+00:07:21.560 --> 00:07:23.270
+have these three unknowns here.
+
+00:07:23.270 --> 00:07:26.720
+These are the three unknowns,
+rho times a, rho times b,
+
+00:07:26.720 --> 00:07:28.760
+and xp.
+
+00:07:28.760 --> 00:07:29.600
+OK.
+
+00:07:29.600 --> 00:07:34.070
+So how do we move forward
+with this and find xp?
+
+00:07:34.070 --> 00:07:38.870
+Well, we now take a second
+image with a second pattern
+
+00:07:38.870 --> 00:07:41.910
+which is exactly the
+first pattern shifted,
+
+00:07:41.910 --> 00:07:46.140
+say, for instance,
+by minus 120 degrees.
+
+00:07:46.140 --> 00:07:49.490
+So it's minus 2 pi divided by 3.
+
+00:07:49.490 --> 00:07:51.800
+That's the only difference
+between this expression
+
+00:07:51.800 --> 00:07:53.400
+and the previous one.
+
+00:07:53.400 --> 00:07:55.680
+That's the phase
+shift right here.
+
+00:07:55.680 --> 00:07:57.650
+And so then you get
+another equation
+
+00:07:57.650 --> 00:08:01.550
+for the intensity of this
+point that we'll call it I2.
+
+00:08:01.550 --> 00:08:04.400
+And then you're going to take
+a third image where you're
+
+00:08:04.400 --> 00:08:07.350
+shifting it by plus
+120 degrees, let's say,
+
+00:08:07.350 --> 00:08:09.560
+so plus 2pi divided by 3.
+
+00:08:09.560 --> 00:08:12.830
+That's your third pattern that
+you're going to throw out,
+
+00:08:12.830 --> 00:08:14.930
+and this is the
+image you capture.
+
+00:08:14.930 --> 00:08:19.560
+And at this point, again, you
+have I3, the third intensity,
+
+00:08:19.560 --> 00:08:22.520
+and you can see the effect
+of the phase right here.
+
+00:08:22.520 --> 00:08:24.480
+So you have three images.
+
+00:08:24.480 --> 00:08:27.920
+Therefore, at each point
+you have three equations,
+
+00:08:27.920 --> 00:08:29.900
+and you have three unknowns.
+
+00:08:29.900 --> 00:08:33.890
+And so what you can do is,
+from these three equations,
+
+00:08:33.890 --> 00:08:35.870
+you can take the
+three intensities
+
+00:08:35.870 --> 00:08:39.230
+and find xp uniquely.
+
+00:08:39.230 --> 00:08:43.190
+There's a closed-form expression
+for this, very easy to drive.
+
+00:08:43.190 --> 00:08:46.430
+And once you have xp,
+as I stated earlier,
+
+00:08:46.430 --> 00:08:48.950
+you know which column
+in your projector
+
+00:08:48.950 --> 00:08:52.860
+is illuminating that point,
+this point in this case.
+
+00:08:52.860 --> 00:08:55.880
+Once you know that,
+you're going to then take
+
+00:08:55.880 --> 00:08:59.210
+the equation of the plane that
+corresponds to that column,
+
+00:08:59.210 --> 00:09:04.190
+take the equation
+of the line of sight
+
+00:09:04.190 --> 00:09:06.080
+that corresponds to
+the point of the image,
+
+00:09:06.080 --> 00:09:09.170
+have them both intersect,
+and that gives you
+
+00:09:09.170 --> 00:09:14.250
+the xyz coordinates of
+the point in the scene.
+
+00:09:14.250 --> 00:09:18.560
+So that's phase shifting, very
+popular, very widely used, easy
+
+00:09:18.560 --> 00:09:20.430
+to implement.
+
+00:09:20.430 --> 00:09:23.810
+So we've talked about an
+entire array of techniques
+
+00:09:23.810 --> 00:09:28.040
+for recovering three dimensional
+structure of a scene using
+
+00:09:28.040 --> 00:09:30.450
+structured light
+or light patterns.
+
+00:09:30.450 --> 00:09:32.960
+So let's sort of
+compare them now.
+
+00:09:32.960 --> 00:09:38.390
+So imagine that you have the
+image that you're trying to--
+
+00:09:38.390 --> 00:09:40.940
+the depth map that
+you're trying to compute
+
+00:09:40.940 --> 00:09:44.840
+has N times M pixels.
+
+00:09:44.840 --> 00:09:48.350
+That's your camera
+image size, N times M
+
+00:09:48.350 --> 00:09:51.510
+where N is a number of columns.
+
+00:09:51.510 --> 00:09:56.600
+So in the point-based method,
+we know that every point
+
+00:09:56.600 --> 00:09:59.570
+needs to be lit in sequence.
+
+00:09:59.570 --> 00:10:03.540
+So you need N times M images.
+
+00:10:03.540 --> 00:10:06.750
+In the case of the line-based
+structured light method, which
+
+00:10:06.750 --> 00:10:10.800
+is a stripe method,
+you need to generate
+
+00:10:10.800 --> 00:10:15.120
+N stripes, which correspond
+to your N projector columns.
+
+00:10:15.120 --> 00:10:17.040
+So you need N images.
+
+00:10:17.040 --> 00:10:19.800
+In the case of binary
+coded structured light,
+
+00:10:19.800 --> 00:10:25.140
+you need log N plus 1
+with base 2 right here,
+
+00:10:25.140 --> 00:10:27.360
+and you apply the ceiling
+function right here.
+
+00:10:27.360 --> 00:10:29.760
+So the ceiling
+function applied to x
+
+00:10:29.760 --> 00:10:33.780
+is the smallest integer that
+is greater or equal to x.
+
+00:10:33.780 --> 00:10:36.000
+So that's being
+applied right here,
+
+00:10:36.000 --> 00:10:42.060
+but you have log
+N plus 1 base 2.
+
+00:10:42.060 --> 00:10:45.420
+Now, if you're using multiple
+levels, more than two,
+
+00:10:45.420 --> 00:10:48.480
+and so you're going
+into a k-ary system,
+
+00:10:48.480 --> 00:10:50.970
+could be color or
+not or intensity.
+
+00:10:50.970 --> 00:10:53.460
+In this case, you
+have log N plus 1,
+
+00:10:53.460 --> 00:10:56.670
+but it's base k right
+here, so dramatic
+
+00:10:56.670 --> 00:10:59.820
+drop in the number of
+images that are needed.
+
+00:10:59.820 --> 00:11:03.270
+In the case of the intensity
+ratio method we talked about,
+
+00:11:03.270 --> 00:11:04.770
+you need two images.
+
+00:11:04.770 --> 00:11:08.370
+In the case of phase shifting,
+you need three images.
+
+00:11:08.370 --> 00:11:11.430
+Intensity-based method
+appears to win in this case
+
+00:11:11.430 --> 00:11:16.260
+but comes with the added
+problem or disadvantage
+
+00:11:16.260 --> 00:11:19.030
+that it is very
+sensitive to noise.
+
+00:11:19.030 --> 00:11:21.780
+And in both these techniques,
+the intensity ratio method
+
+00:11:21.780 --> 00:11:24.300
+and the phase shifting
+method, you really
+
+00:11:24.300 --> 00:11:27.510
+need to have very
+good calibration, what
+
+00:11:27.510 --> 00:11:31.530
+we call radiometric calibration
+or photometric calibration,
+
+00:11:31.530 --> 00:11:35.220
+of both the camera
+and the projector.
+
+00:11:35.220 --> 00:11:38.340
+That is, we need to be able
+to interpret these intensity
+
+00:11:38.340 --> 00:11:41.250
+values very precisely,
+so all of this
+
+00:11:41.250 --> 00:11:43.480
+needs to be calibrated
+very carefully.
+
+00:11:43.480 --> 00:11:46.050
+And so that is one
+of the disadvantages
+
+00:11:46.050 --> 00:11:50.580
+of using continuous functions
+versus these light patterns
+
+00:11:50.580 --> 00:11:58.844
+that are using a discrete number
+of brightness or color values.
+
