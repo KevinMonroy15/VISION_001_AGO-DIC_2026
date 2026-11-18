@@ -1,0 +1,6 @@
+Entrada: C:\Users\Kevin\OneDrive\Escritorio\VISION_001_AGO-DIC_2026\2132154_Amarrillo_N1_AF2\Vecindarios\Carro_grises.png
+Dimensiones: (1198, 1224)
+Umbral: 10, rango inclusivo respecto a la semilla
+Total de vecindarios: 9598
+Pixeles asignados: 1466352
+Conectividad: 8. Semillas y candidatos ordenados por fila y columna.

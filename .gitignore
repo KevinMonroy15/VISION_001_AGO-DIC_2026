@@ -1,0 +1,9 @@
+# Dataset local: conservar fuera del repositorio.
+/2132154_Amarrillo_N1_PIA/DataSet/
+
+# Archivos temporales y caches de desarrollo.
+/tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/

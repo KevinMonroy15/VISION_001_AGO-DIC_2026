@@ -1,0 +1,6 @@
+Entrada: C:\Users\Kevin\OneDrive\Escritorio\VISION_001_AGO-DIC_2026\2132154_Amarrillo_N1_AF2\Vecindarios\Bosque.jpg
+Dimensiones: (1200, 1920)
+Umbral: 10, rango inclusivo respecto a la semilla
+Total de vecindarios: 477619
+Pixeles asignados: 2304000
+Conectividad: 8. Semillas y candidatos ordenados por fila y columna.

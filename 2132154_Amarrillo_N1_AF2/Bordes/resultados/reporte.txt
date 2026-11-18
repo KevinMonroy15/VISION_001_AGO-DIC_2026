@@ -1,0 +1,5 @@
+Entrada: C:\Users\Kevin\OneDrive\Escritorio\VISION_001_AGO-DIC_2026\2132154_Amarrillo_N1_AF2\Vecindarios\resultados\etiquetas.npz
+Umbral de segmentacion: 10
+Pixeles de borde: 146363
+Blanco: toca otra region en alguna de las ocho direcciones. Negro: no la toca.
+Se marcan ambos lados de la frontera. El exterior no cuenta como otra region.
