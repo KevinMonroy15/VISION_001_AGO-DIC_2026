@@ -1,12 +1,12 @@
 {
-  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Poligonos\\Tapete.png",
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Poligonos\\Poligonos.png",
   "dimensiones_originales": [
-    342,
-    315
+    522,
+    538
   ],
   "dimensiones_procesadas": [
-    342,
-    315
+    522,
+    538
   ],
   "coordenadas": "x=columna, y=fila, base cero en entrada.png",
   "metodo": "Aproximacion poligonal Douglas-Peucker; no reconocimiento semantico",
@@ -15,5 +15,5 @@
   "umbral_adaptativo_bloque": 31,
   "umbral_adaptativo_C": 7,
   "limite_detecciones": 200,
-  "detecciones": 103
+  "detecciones": 13
 }

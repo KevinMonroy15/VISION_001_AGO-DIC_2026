@@ -63,7 +63,7 @@ def detectar(mascara, area_min=60, tolerancia=0.02):
 
 def main():
     carpeta = Path(__file__).resolve().parent
-    parser = argumentos(__doc__, carpeta / "Tapete.png", carpeta / "resultados" / "Tapete")
+    parser = argumentos(__doc__, carpeta / "Poligonos.png", carpeta / "resultados")
     parser.add_argument("--area-min", type=float, default=60)
     parser.add_argument("--tolerancia", type=float, default=0.02)
     args = parser.parse_args()

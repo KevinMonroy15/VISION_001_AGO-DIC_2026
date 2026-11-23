@@ -1,11 +1,10 @@
 ﻿# AF3 - Poligonos
 
-Entradas: Tapete.png y Fresa.jpg. Se representan contornos mediante poligonos. En la fresa se aproximan semillas, hojas y otras regiones; no se afirma que esos objetos sean poligonos exactos.
+Entrada: Poligonos.png (538 x 522 pixeles). Se representan los contornos mediante aproximaciones poligonales.
 
 ## Ejecutar desde esta carpeta
 
     uv run --with opencv-python python -B poligonos.py
-    uv run --with opencv-python python -B poligonos.py Fresa.jpg --salida resultados/Fresa
 
 Alternativa: python -m pip install -r requirements.txt y python -B poligonos.py. Conservar ../utilidades.py.
 
@@ -22,14 +21,15 @@ La tolerancia es max(1 pixel, 0.02*perimetro) y puede cambiarse con --tolerancia
 
 ## Salidas
 
-Cada carpeta resultados/Tapete o resultados/Fresa contiene entrada.png, mascara_binaria.png, detecciones.png, detecciones.csv y reporte.json. El CSV registra identificador, lados, area del contorno original y vertices x,y en orden. Las coordenadas corresponden a entrada.png.
+La carpeta resultados contiene entrada.png, mascara_binaria.png, detecciones.png, detecciones.csv y reporte.json. El CSV registra identificador, lados, area del contorno original y vertices x,y en orden. Las coordenadas corresponden a entrada.png.
 
-Resultados incluidos: 103 aproximaciones en el tapete y 122 en la fresa.
+Resultados incluidos: 13 aproximaciones de contornos, incluyendo fronteras interiores y exteriores, curvas y elementos pequenos. No equivalen a 13 figuras distintas.
 
 ## Alcance
 
-Es aproximacion poligonal de contornos, no clasificacion infalible de figuras. Curvas tambien se aproximan con segmentos; el numero de lados depende de la tolerancia. Reflejos, texto y sombras pueden producir regiones adicionales. No se cuentan exclusivamente semillas ni motivos completos del tapete.
+Es aproximacion poligonal de contornos, no clasificacion infalible de figuras. Curvas tambien se aproximan con segmentos; el numero de lados depende de la tolerancia. Reflejos, texto y sombras pueden producir regiones adicionales. El circulo tambien se aproxima mediante segmentos; no se clasifica como poligono geometrico verdadero.
 
 ## Referencias
 
 Davies, Computer Vision, 5a ed., capitulos 8 y 9: analisis de formas y contornos. La simplificacion Douglas-Peucker es la eleccion de implementacion para representar esos contornos, no un metodo confirmado por el profesor. Si el encargo requiere un reconocimiento especifico de triangulos/cuadrados, hay que definir sus criterios adicionales.
+
