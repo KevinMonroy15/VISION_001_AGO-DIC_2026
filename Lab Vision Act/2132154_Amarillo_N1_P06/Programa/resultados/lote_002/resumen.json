@@ -1,0 +1,346 @@
+{
+  "imagenes_procesadas": 15,
+  "errores": [],
+  "duplicados_exactos": [
+    [
+      "Media (6).jpg",
+      "Media (7).jpg"
+    ]
+  ],
+  "resultados": [
+    {
+      "imagen": "Media (1).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 6590,
+      "segmentos": 16,
+      "segundos": 0.6107286000005843,
+      "puntos_cubiertos": 1007,
+      "puntos_no_cubiertos": 5583,
+      "cobertura_porcentaje": 15.28072837632777,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (1).jpg",
+      "metodo": "hough",
+      "puntos_borde": 6590,
+      "segmentos": 22,
+      "segundos": 0.04775010000048496,
+      "puntos_cubiertos": 1023,
+      "puntos_no_cubiertos": 5567,
+      "cobertura_porcentaje": 15.52352048558422,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (2).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 2693,
+      "segmentos": 6,
+      "segundos": 0.1951668999990943,
+      "puntos_cubiertos": 397,
+      "puntos_no_cubiertos": 2296,
+      "cobertura_porcentaje": 14.74192350538433,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (2).jpg",
+      "metodo": "hough",
+      "puntos_borde": 2693,
+      "segmentos": 3,
+      "segundos": 0.00444700000116427,
+      "puntos_cubiertos": 191,
+      "puntos_no_cubiertos": 2502,
+      "cobertura_porcentaje": 7.092461938358707,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (3).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 2681,
+      "segmentos": 16,
+      "segundos": 0.5716799999991053,
+      "puntos_cubiertos": 966,
+      "puntos_no_cubiertos": 1715,
+      "cobertura_porcentaje": 36.0313315926893,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (3).jpg",
+      "metodo": "hough",
+      "puntos_borde": 2681,
+      "segmentos": 10,
+      "segundos": 0.014549800000168034,
+      "puntos_cubiertos": 549,
+      "puntos_no_cubiertos": 2132,
+      "cobertura_porcentaje": 20.477433793360685,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (4).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 4098,
+      "segmentos": 30,
+      "segundos": 0.9254707000000053,
+      "puntos_cubiertos": 1872,
+      "puntos_no_cubiertos": 2226,
+      "cobertura_porcentaje": 45.68081991215227,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (4).jpg",
+      "metodo": "hough",
+      "puntos_borde": 4098,
+      "segmentos": 29,
+      "segundos": 0.026781700000356068,
+      "puntos_cubiertos": 1505,
+      "puntos_no_cubiertos": 2593,
+      "cobertura_porcentaje": 36.7252318204002,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (5).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 2767,
+      "segmentos": 1,
+      "segundos": 0.056363399999099784,
+      "puntos_cubiertos": 79,
+      "puntos_no_cubiertos": 2688,
+      "cobertura_porcentaje": 2.855077701481749,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (5).jpg",
+      "metodo": "hough",
+      "puntos_borde": 2767,
+      "segmentos": 1,
+      "segundos": 0.003497100000458886,
+      "puntos_cubiertos": 78,
+      "puntos_no_cubiertos": 2689,
+      "cobertura_porcentaje": 2.81893747741236,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (6).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 6094,
+      "segmentos": 30,
+      "segundos": 1.3104528999992908,
+      "puntos_cubiertos": 2678,
+      "puntos_no_cubiertos": 3416,
+      "cobertura_porcentaje": 43.944863800459466,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (6).jpg",
+      "metodo": "hough",
+      "puntos_borde": 6094,
+      "segmentos": 30,
+      "segundos": 0.04015120000076422,
+      "puntos_cubiertos": 1929,
+      "puntos_no_cubiertos": 4165,
+      "cobertura_porcentaje": 31.654085986215954,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (7).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 6094,
+      "segmentos": 30,
+      "segundos": 1.2977041999984067,
+      "puntos_cubiertos": 2678,
+      "puntos_no_cubiertos": 3416,
+      "cobertura_porcentaje": 43.944863800459466,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (7).jpg",
+      "metodo": "hough",
+      "puntos_borde": 6094,
+      "segmentos": 30,
+      "segundos": 0.029411699999400298,
+      "puntos_cubiertos": 1929,
+      "puntos_no_cubiertos": 4165,
+      "cobertura_porcentaje": 31.654085986215954,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (8).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 8569,
+      "segmentos": 30,
+      "segundos": 1.6789330999999947,
+      "puntos_cubiertos": 3414,
+      "puntos_no_cubiertos": 5155,
+      "cobertura_porcentaje": 39.84128836503676,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (8).jpg",
+      "metodo": "hough",
+      "puntos_borde": 8569,
+      "segmentos": 30,
+      "segundos": 0.01662140000007639,
+      "puntos_cubiertos": 2327,
+      "puntos_no_cubiertos": 6242,
+      "cobertura_porcentaje": 27.156027541136655,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (9).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 19523,
+      "segmentos": 30,
+      "segundos": 2.05702569999994,
+      "puntos_cubiertos": 3213,
+      "puntos_no_cubiertos": 16310,
+      "cobertura_porcentaje": 16.457511652922193,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (9).jpg",
+      "metodo": "hough",
+      "puntos_borde": 19523,
+      "segmentos": 30,
+      "segundos": 0.021621299998514587,
+      "puntos_cubiertos": 2246,
+      "puntos_no_cubiertos": 17277,
+      "cobertura_porcentaje": 11.504379449879629,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (10).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 24642,
+      "segmentos": 30,
+      "segundos": 2.0999083000006067,
+      "puntos_cubiertos": 3359,
+      "puntos_no_cubiertos": 21283,
+      "cobertura_porcentaje": 13.631198766333902,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (10).jpg",
+      "metodo": "hough",
+      "puntos_borde": 24642,
+      "segmentos": 30,
+      "segundos": 0.022737699999197503,
+      "puntos_cubiertos": 2437,
+      "puntos_no_cubiertos": 22205,
+      "cobertura_porcentaje": 9.889619349078808,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (11).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 13192,
+      "segmentos": 30,
+      "segundos": 2.5417099999995116,
+      "puntos_cubiertos": 2757,
+      "puntos_no_cubiertos": 10435,
+      "cobertura_porcentaje": 20.899029714978777,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (11).jpg",
+      "metodo": "hough",
+      "puntos_borde": 13192,
+      "segmentos": 30,
+      "segundos": 0.014936199999283417,
+      "puntos_cubiertos": 1825,
+      "puntos_no_cubiertos": 11367,
+      "cobertura_porcentaje": 13.834141904184355,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (12).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 27976,
+      "segmentos": 30,
+      "segundos": 2.7706591000005574,
+      "puntos_cubiertos": 3318,
+      "puntos_no_cubiertos": 24658,
+      "cobertura_porcentaje": 11.860165856448385,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (12).jpg",
+      "metodo": "hough",
+      "puntos_borde": 27976,
+      "segmentos": 30,
+      "segundos": 0.027938299999732408,
+      "puntos_cubiertos": 1989,
+      "puntos_no_cubiertos": 25987,
+      "cobertura_porcentaje": 7.109665427509294,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (13).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 20961,
+      "segmentos": 30,
+      "segundos": 2.086468800000148,
+      "puntos_cubiertos": 3665,
+      "puntos_no_cubiertos": 17296,
+      "cobertura_porcentaje": 17.484852821907353,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (13).jpg",
+      "metodo": "hough",
+      "puntos_borde": 20961,
+      "segmentos": 30,
+      "segundos": 0.023252999999385793,
+      "puntos_cubiertos": 2636,
+      "puntos_no_cubiertos": 18325,
+      "cobertura_porcentaje": 12.57573589046324,
+      "alcanzo_limite_segmentos": true
+    },
+    {
+      "imagen": "Media (14).jpg",
+      "metodo": "ransac",
+      "puntos_borde": 2047,
+      "segmentos": 14,
+      "segundos": 0.4569515000002866,
+      "puntos_cubiertos": 1676,
+      "puntos_no_cubiertos": 371,
+      "cobertura_porcentaje": 81.87591597459696,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media (14).jpg",
+      "metodo": "hough",
+      "puntos_borde": 2047,
+      "segmentos": 15,
+      "segundos": 0.013901299998906325,
+      "puntos_cubiertos": 1578,
+      "puntos_no_cubiertos": 469,
+      "cobertura_porcentaje": 77.0884220810943,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media.jpg",
+      "metodo": "ransac",
+      "puntos_borde": 4264,
+      "segmentos": 10,
+      "segundos": 0.3501635000011447,
+      "puntos_cubiertos": 816,
+      "puntos_no_cubiertos": 3448,
+      "cobertura_porcentaje": 19.136960600375236,
+      "alcanzo_limite_segmentos": false
+    },
+    {
+      "imagen": "Media.jpg",
+      "metodo": "hough",
+      "puntos_borde": 4264,
+      "segmentos": 8,
+      "segundos": 0.013552000000345288,
+      "puntos_cubiertos": 616,
+      "puntos_no_cubiertos": 3648,
+      "cobertura_porcentaje": 14.446529080675422,
+      "alcanzo_limite_segmentos": false
+    }
+  ],
+  "sha256_codigo": {
+    "p06.py": "59baca4eff080903677009241c2152e2a1373df27dd499db63b12d245c8b2693",
+    "algoritmos.py": "c9f3111d69d2b188fd2bfa168341c9ca884bd6633cd1462bc4e9f211424c955d"
+  }
+}

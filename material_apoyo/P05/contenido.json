@@ -1,0 +1,105 @@
+﻿{
+    "Objetivo":  [
+                     {
+                         "texto":  "Encontrar los vecindarios en una imagen e identificar sus píxeles borde mediante conectividad y comparación de etiquetas. Se utiliza la fotografía wpt_Scarlet-Macaw_1092-47.jpg, con una guacamaya sobre un tronco."
+                     }
+                 ],
+    "Marco Teórico":  [
+                          {
+                              "texto":  "Una imagen digital organiza sus píxeles en filas y columnas. En este trabajo se emplean coordenadas (x,y), donde x indica columna e y indica fila, con origen en la esquina superior izquierda. La imagen se convierte a grises de 8 bits, con intensidades entre 0 y 255. La conversión emplea la ponderación Y = 0.299R + 0.587G + 0.114B y cuantización al formato entero (OpenCV, s. f.)."
+                          },
+                          {
+                              "texto":  "Para un píxel p=(x,y), N4(p) comprende (x−1,y), (x+1,y), (x,y−1) y (x,y+1). Los vecinos diagonales ND(p) corresponden a (x±1,y±1); N8(p) es la unión de N4 y ND. Únicamente se consideran coordenadas dentro de la imagen. La conectividad combina la proximidad espacial con una condición sobre los valores de los píxeles (Fisher et al., 2003)."
+                          },
+                          {
+                              "texto":  "El vecindario local no es lo mismo que una región segmentada. Un vecindario describe las posiciones alrededor de un píxel; una región reúne píxeles conectados que cumplen un criterio. En el programa, cada región crece desde una semilla s y acepta candidatos no asignados cuando |I(q)−I(s)| ≤ T, con T=10. La referencia de intensidad permanece fija durante el crecimiento. Las semillas y los candidatos se recorren por fila y columna para obtener resultados deterministas."
+                          },
+                          {
+                              "texto":  "Se define un píxel borde como aquel que tiene al menos un vecino válido de N8 con una etiqueta diferente. Si L es el mapa de etiquetas, B(p)=255 cuando existe q en N8(p) con L(q)≠L(p); en otro caso B(p)=0. Este criterio marca ambos lados de una frontera entre regiones. El marco de la imagen no se considera borde por sí solo. El mapa representa fronteras de segmentación, no exclusivamente el contorno del ave."
+                          }
+                      ],
+    "Desarrollo":  [
+                       {
+                           "texto":  "Se ejecutó p05.py con Python, OpenCV y NumPy. La imagen original mide 600 × 846 píxeles y se procesó completa, sin recorte, redimensionamiento ni suavizado. Se guardaron original.png y grises.png para conservar evidencia del inicio del procesamiento."
+                       },
+                       {
+                           "imagen":  "original.png",
+                           "pie":  "Figura 1. Fotografía original de la guacamaya utilizada en P05."
+                       },
+                       {
+                           "texto":  "El módulo vecindarios.py implementa el crecimiento 8-conexo. Cada píxel inicialmente carece de etiqueta; la primera posición sin asignar inicia una nueva región. Solo un candidato aceptado permite explorar sus vecinos. La diferencia se calcula contra la intensidad de la semilla, evitando que una cadena de pequeñas variaciones cambie progresivamente la referencia."
+                       },
+                       {
+                           "texto":  "Las regiones se visualizaron con colores distintos derivados de sus etiquetas. Estos colores son artificiales y no corresponden al plumaje. Después se compararon las etiquetas de cada píxel con sus ocho vecinos válidos y se generó una máscara binaria de bordes. La superposición roja permite localizar esas fronteras sobre la fotografía."
+                       },
+                       {
+                           "imagen":  "vecindarios.png",
+                           "pie":  "Figura 2. Regiones obtenidas con referencia fija, conectividad 8 y umbral 10."
+                       },
+                       {
+                           "texto":  "Se exportaron etiquetas.npz con la etiqueta de cada píxel, regiones.csv con la semilla, intensidad de referencia y tamaño de cada región, y resultados.json con parámetros, conteos y el ejemplo local de vecinos. Para reproducir el análisis se ejecuta python p05.py desde Programa; opcionalmente se puede indicar otra imagen y cambiar --umbral, --x y --y."
+                       }
+                   ],
+    "Cálculos y resultados":  [
+                                  {
+                                      "texto":  "El total de píxeles es N=600×846=507600. Con T=10 se obtuvieron 62324 regiones. Todos los píxeles recibieron una etiqueta positiva. El número de regiones no representa objetos físicos: el tronco, las plumas y los cambios de iluminación generan numerosas subdivisiones."
+                                  },
+                                  {
+                                      "texto":  "El ejemplo local usa p=(300,423), con intensidad I(p)=8. La ventana 3×3, ordenada por filas y centrada en p, es: [6,12,13]; [7,8,8]; [9,9,10]. Sus vecinos N4 son (300,422):12, (299,423):7, (301,423):8 y (300,424):9. Las diferencias absolutas respecto al centro son 4, 1, 0 y 1."
+                                  },
+                                  {
+                                      "texto":  "Los vecinos diagonales son (299,422):6, (301,422):13, (299,424):9 y (301,424):10. Sus diferencias respecto al centro son 2, 5, 1 y 2. N8 contiene los ocho vecinos anteriores. Todas las diferencias locales son menores o iguales que 10; sin embargo, esta comparación con el centro es ilustrativa: el crecimiento real usa la semilla de la región, no necesariamente el píxel central."
+                                  },
+                                  {
+                                      "texto":  "En el mapa obtenido, los nueve píxeles de la ventana tienen la etiqueta 31949. Por tanto, no existe un vecino con etiqueta distinta y B(300,423)=0. Este ejemplo comprueba el criterio de borde directamente sobre las etiquetas guardadas."
+                                  },
+                                  {
+                                      "texto":  "El conteo del mapa binario produjo 354906 píxeles borde y 152694 píxeles no borde. La suma 354906+152694=507600 coincide con el tamaño de la imagen. El porcentaje borde es 100×354906/507600=69.918440 %, y el porcentaje no borde es 30.081560 %. Estos porcentajes son cobertura del mapa de fronteras; no son medidas de exactitud."
+                                  },
+                                  {
+                                      "imagen":  "bordes_binarios.png",
+                                      "pie":  "Figura 3. Píxeles borde en blanco y no borde en negro."
+                                  },
+                                  {
+                                      "imagen":  "bordes_original.png",
+                                      "pie":  "Figura 4. Fronteras de las regiones superpuestas en rojo sobre la fotografía."
+                                  },
+                                  {
+                                      "texto":  "La inspección visual muestra una alta densidad de bordes en el tronco y múltiples fronteras en el fondo. Las zonas oscuras relativamente uniformes conservan áreas sin borde. El umbral bajo y la ausencia de suavizado favorecen la fragmentación por textura. La conversión a grises también descarta diferencias de color que podrían resultar útiles para separar el plumaje. No se obtuvo una silueta aislada de la guacamaya ni se atribuye ese resultado al programa."
+                                  },
+                                  {
+                                      "texto":  "Cambiar el umbral o aplicar suavizado produciría una segmentación diferente. Los valores presentados corresponden exclusivamente a esta ejecución con T=10. El orden de las semillas influye en un método con referencia fija, por lo que se conserva explícitamente el recorrido por fila y columna para su reproducción."
+                                  }
+                              ],
+    "Conclusiones":  [
+                         {
+                             "texto":  "Kevin Gerardo Monroy Hernandez",
+                             "negrita":  true
+                         },
+                         {
+                             "texto":  "El análisis permitió distinguir entre vecinos locales y regiones conectadas. La ventana centrada en (300,423) mostró cuatro vecinos directos y cuatro diagonales, todos con la misma etiqueta final. La comparación de etiquetas permitió justificar por qué ese píxel no se clasificó como borde. Guardar el mapa completo permite revisar otros puntos sin depender únicamente de la visualización."
+                         },
+                         {
+                             "texto":  "Mariana Monserrath López Miranda",
+                             "negrita":  true
+                         },
+                         {
+                             "texto":  "La imagen evidenció la influencia de la textura sobre la segmentación. Con un umbral de 10 se obtuvieron 62324 regiones y numerosos bordes en el tronco. Este resultado no equivale a reconocer miles de objetos, sino a separar grupos de píxeles bajo una condición de intensidad. La interpretación del mapa debe considerar el criterio y los parámetros empleados."
+                         },
+                         {
+                             "texto":  "Jared Israel Romero Palacios",
+                             "negrita":  true
+                         },
+                         {
+                             "texto":  "El conteo permitió verificar que los píxeles borde y no borde cubren las 507600 posiciones de la imagen. El 69.918440 % de cobertura de borde describe una segmentación fragmentada y no una exactitud de detección. Los archivos de etiquetas, regiones y parámetros hacen reproducible el análisis y permiten identificar sus limitaciones frente a la textura y la pérdida de información cromática."
+                         }
+                     ],
+    "Bibliografía":  [
+                         {
+                             "texto":  "Fisher, R., Perkins, S., Walker, A., y Wolfart, E. (2003). Pixel connectivity. Hypermedia Image Processing Reference (HIPR2), University of Edinburgh. https://homepages.inf.ed.ac.uk/rbf/HIPR2/connect.htm"
+                         },
+                         {
+                             "texto":  "OpenCV. (s. f.). Color conversions. OpenCV Documentation. https://docs.opencv.org/4.10.0/de/d25/imgproc_color_conversions.html"
+                         }
+                     ]
+}

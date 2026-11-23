@@ -1,0 +1,58 @@
+P06 - RESULTADOS REALES DEL LOTE
+
+Se analizaron todas las imagenes de IMG, sin segmentacion de animales.
+Grises -> CLAHE opcional -> gaussiano -> Canny -> exclusion de marco -> puntos comunes.
+La imagen original se conserva. parametros.json registra reduccion, contraste, Canny y zona analizada.
+RANSAC y Hough reciben exactamente los mismos puntos, sin submuestreo adicional.
+Los parametros son comunes al lote; no se cambian para producir un conteo deseado.
+
+Imagen | Bordes | RANSAC | Hough | Cobertura RANSAC % | Cobertura Hough %
+Media (1).jpg | 6590 | 16 | 22 | 15.281 | 15.524
+Media (2).jpg | 2693 | 6 | 3 | 14.742 | 7.092
+Media (3).jpg | 2681 | 16 | 10 | 36.031 | 20.477
+Media (4).jpg | 4098 | 30 | 29 | 45.681 | 36.725
+Media (5).jpg | 2767 | 1 | 1 | 2.855 | 2.819
+Media (6).jpg | 6094 | 30 | 30 | 43.945 | 31.654
+Media (7).jpg | 6094 | 30 | 30 | 43.945 | 31.654
+Media (8).jpg | 8569 | 30 | 30 | 39.841 | 27.156
+Media (9).jpg | 19523 | 30 | 30 | 16.458 | 11.504
+Media (10).jpg | 24642 | 30 | 30 | 13.631 | 9.890
+Media (11).jpg | 13192 | 30 | 30 | 20.899 | 13.834
+Media (12).jpg | 27976 | 30 | 30 | 11.860 | 7.110
+Media (13).jpg | 20961 | 30 | 30 | 17.485 | 12.576
+Media (14).jpg | 2047 | 14 | 15 | 81.876 | 77.088
+Media.jpg | 4264 | 10 | 8 | 19.137 | 14.447
+
+Duplicados exactos (ambos archivos se procesaron): [['Media (6).jpg', 'Media (7).jpg']]
+Errores de archivos: []
+
+CALCULOS REPRODUCIBLES
+RANSAC: n=(-dy,dx)/sqrt(dx^2+dy^2), rho=n dot p1; Ax+By+C=0 con C=-rho.
+Se ensayan parejas de puntos, se separan discontinuidades y se selecciona mayor soporte.
+Refinamiento por SVD; solo se retiran los inliers del segmento aceptado.
+Normalizacion: A^2+B^2=1. Distancia perpendicular=abs(Ax+By+C).
+Longitud=sqrt((x2-x1)^2+(y2-y1)^2). Error medio=sum(d)/n. RMSE=sqrt(sum(d^2)/n).
+Soporte=100*inliers/puntos_evaluados. El denominador de RANSAC disminuye en cada ronda.
+Hough: rho=x*cos(theta)+y*sin(theta), redondeado a entero; theta=0..179 grados.
+Se guarda el acumulador entero y sus ejes en NPZ; la imagen usa log(1+votos).
+Votos del pico: recta cuantizada completa. Inliers: soporte del segmento finito.
+HoughLinesP es referencia adicional; sus votos internos no estan disponibles.
+Cada *_calculos_inliers.csv permite verificar Ax, By, C, distancia y cuadrado por punto.
+Cada *_segmentos.csv contiene extremos, angulos, longitud, soporte y errores reales.
+ransac_hipotesis.csv conserva las parejas y consensos; hough_picos.csv conserva los picos examinados.
+Cobertura=100*puntos a distancia <= tolerancia de un segmento finito / total de puntos.
+
+LIMITACIONES Y ZONAS NO DETECTADAS
+En *_cobertura.png: verde=cubierto, rojo=no cubierto. Los CSV *_puntos incluyen cada distancia.
+*_zonas_no_cubiertas.csv registra las cajas de componentes de bordes restantes.
+Los bordes que Canny no detecto tampoco entran al denominador de cobertura.
+No se puede medir cuantos segmentos verdaderos faltaron sin anotacion manual independiente.
+Una curva puede producir aproximaciones cortas. Mas lineas no implica mayor exactitud.
+Las capturas oscuras y borrosas dificultan deteccion. CLAHE tambien puede amplificar ruido.
+Al alcanzar max-lineas, la busqueda se detiene aunque puedan existir mas segmentos.
+Los tiempos son mediciones locales de cada ejecucion, no una comparacion de hardware.
+La resolucion procesada y el margen lateral son decisiones explicitas y configurables.
+
+EVIDENCIAS
+Por imagen: etapas PNG, comparacion.png, overlays originales y binarios, cobertura, CSV, NPZ y JSON.
+resumen.csv compara imagenes y metodos. No mezclar este lote con la version archivada de la vaca.

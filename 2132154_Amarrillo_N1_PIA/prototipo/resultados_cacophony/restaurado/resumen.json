@@ -1,0 +1,70 @@
+{
+  "modo": "DEMO_etiquetas_de_clip",
+  "unidades": "RAW sin calibracion Celsius",
+  "fraccion": 0.2,
+  "k": 11,
+  "muestras_train": 562,
+  "clips": [
+    {
+      "clip": "1486055",
+      "particion": "train",
+      "frames": 120,
+      "candidatos_acumulados": 1697,
+      "tracks_creados": 140,
+      "descartes": {
+        "pequenos": 28000,
+        "tocan_marco": 154,
+        "firmas_menores_3_capas": 165
+      },
+      "sha256": "345a0755288e051a04933a8862ac41fb4ded4d84b726d5e24ab00d0513840edc"
+    },
+    {
+      "clip": "1543027",
+      "particion": "train",
+      "frames": 120,
+      "candidatos_acumulados": 1112,
+      "tracks_creados": 131,
+      "descartes": {
+        "pequenos": 21210,
+        "tocan_marco": 264,
+        "firmas_menores_3_capas": 82
+      },
+      "sha256": "6772c9146667b2c9dc22c6f233a537f9cfe082897da47c826e5a320c2c555f0c"
+    },
+    {
+      "clip": "1535920",
+      "particion": "test",
+      "frames": 120,
+      "candidatos_acumulados": 2368,
+      "tracks_creados": 167,
+      "descartes": {
+        "pequenos": 25236,
+        "tocan_marco": 808,
+        "firmas_menores_3_capas": 353
+      },
+      "sha256": "3b5adf5e4888be7d03ff94958258c6be3efe14696b6377ec52bb2f6fc5fd56cc"
+    },
+    {
+      "clip": "1543039",
+      "particion": "test",
+      "frames": 120,
+      "candidatos_acumulados": 357,
+      "tracks_creados": 47,
+      "descartes": {
+        "pequenos": 14473,
+        "tocan_marco": 507,
+        "firmas_menores_3_capas": 50
+      },
+      "sha256": "4d2081020222150512e5b764758fb2cbf3dd6e6edba031a397e843f34d31d545"
+    }
+  ],
+  "evaluacion": null,
+  "limites": [
+    "Etiqueta de clip no etiqueta cada objeto",
+    "No vista aerea ni reproduccion radiometrica",
+    "Clips negativos comparten estacion",
+    "Votos y creencias no calibrados; IDs pueden intercambiarse",
+    "Candidatos y tracks no equivalen a animales",
+    "La evaluacion cubre candidatos revisados, no objetos omitidos"
+  ]
+}

@@ -1,0 +1,67 @@
+PRACTICA 06 - DATOS REALES DE LA EJECUCION
+
+Imagen: vaca.png, 1536 x 864 pixeles.
+Silueta: 336636 pixeles. Contorno: 3745.
+No borde: 1323359. Porcentaje de borde: 0.282193%.
+No se redujo la resolucion ni se muestrearon los puntos.
+
+Procedimiento: inicializacion manual de GrabCut (o mascara importada), correccion
+opcional por pincel, mayor contorno exterior y relleno de huecos. Canny de la foto
+se conserva como referencia y no alimenta a los detectores: contiene pasto,
+horizonte y manchas internas. Los dos metodos reciben el mismo contorno exterior.
+La correccion de mascara antecede a la deteccion; no se dibujan lineas a mano.
+
+PARAMETROS
+{
+  "distancia": 2,
+  "salto": 5,
+  "longitud": 60,
+  "min_inliers": 40,
+  "max_lineas": 20,
+  "iteraciones": 600,
+  "semilla": 42,
+  "votos": 50,
+  "max_picos": 500
+}
+Hough: rho de 1 px, theta de 1 grado en [0,180); supresion +/-4 px y +/-2 grados.
+GrabCut y correcciones exactas: segmentacion.json. Todos los parametros: parametros.json.
+
+RESULTADOS
+RANSAC: 20 segmentos, 0.587996 segundos.
+Contorno cubierto: 1997 puntos (53.3244%).
+Sin cubrir: 1748 puntos en 34 arcos.
+Hough propio: 14 segmentos, 0.020997 segundos.
+Contorno cubierto: 1431 puntos (38.2109%).
+Sin cubrir: 2314 puntos en 28 arcos.
+Los tiempos son mediciones de esta ejecucion, no un benchmark general.
+
+CALCULOS
+Recta: A*x+B*y+C=0; A^2+B^2=1. Distancia perpendicular=abs(A*x+B*y+C).
+Longitud=sqrt((x2-x1)^2+(y2-y1)^2). Error medio=sum(d)/n.
+RMSE=sqrt(sum(d^2)/n). Soporte=100*n/puntos_evaluados.
+RANSAC: dos puntos generan cada hipotesis, se separan grupos discontinuos,
+se elige el mayor soporte de segmento, se refina por SVD y se retiran solo
+sus inliers. Los puntos descartados de una hipotesis no aceptada se conservan.
+Hough: rho=x*cos(theta)+y*sin(theta), redondeado al entero mas cercano.
+Cada punto vota en cada uno de los 180 angulos. Los votos del pico corresponden
+a la recta cuantizada completa, no al soporte de un unico segmento.
+Cobertura: 100*puntos a distancia <= 2 px de un segmento / puntos del contorno.
+La distancia de cobertura es a un segmento finito; su proyeccion se limita a [0,1].
+Los CSV calculos_inliers incluyen Ax, By, C, residuo, distancia y cuadrado por punto.
+El acumulador entero se conserva en acumulador_hough.npz (incluye ejes).
+La imagen de intensidad usa log(1+votos), normalizado a 0..255; no sustituye los votos.
+
+SEGMENTOS NO DETECTADOS
+Consultar *_arcos_no_detectados.csv: cada arco tiene indices, caja y longitud.
+Consultar *_puntos.csv para todas las coordenadas y distancias al segmento mas cercano.
+En *_cobertura.png, verde significa cubierto y rojo significa no cubierto.
+No se identifica automaticamente cada arco con una parte anatomica; revisar la imagen.
+
+LIMITACIONES
+- La cobertura es proximidad geometrica al contorno segmentado, no exactitud ni recall.
+- Sin verdad de referencia independiente no se calculan precision, recall ni F1.
+- La anatomia oculta por superposicion y el pasto no puede recuperarse a partir de esta vista.
+- Cabeza, hocico, vientre y articulaciones son curvos; las rectas solo aproximan tramos.
+- La inicializacion manual condiciona GrabCut y puede introducir error en la silueta.
+- Los accesorios exteriores (parte colgante del collar) se excluyen de la anotacion anatomica.
+- Longitud, tolerancia, votos y limites de busqueda pueden dejar segmentos sin detectar.

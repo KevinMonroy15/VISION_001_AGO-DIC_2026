@@ -1,0 +1,28 @@
+{
+  "distancia": 2,
+  "salto": 5,
+  "longitud": 60,
+  "min_inliers": 40,
+  "max_lineas": 20,
+  "iteraciones": 600,
+  "semilla": 42,
+  "votos": 50,
+  "max_picos": 500,
+  "rho_resolucion": 1,
+  "theta_resolucion_grados": 1,
+  "nms_rho": 4,
+  "nms_theta": 2,
+  "muestreo_puntos": "Ninguno: todos los puntos del contorno",
+  "preprocesamiento_referencia": {
+    "gaussiano": [
+      5,
+      5
+    ],
+    "sigma": 1.2,
+    "canny": [
+      80,
+      160
+    ]
+  },
+  "contorno": "RETR_EXTERNAL + CHAIN_APPROX_NONE; mismo arreglo para ambos metodos"
+}

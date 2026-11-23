@@ -1,0 +1,27 @@
+{
+  "circulos": 93,
+  "rectas": 0,
+  "segmentos_rectos": [],
+  "dimensiones_originales": [
+    3840,
+    2160
+  ],
+  "dimensiones_procesadas": [
+    1280,
+    720
+  ],
+  "coordenadas": "Pixeles de 00_entrada.png; x=columna, y=fila, origen superior izquierdo",
+  "escala_x": 0.3333333333333333,
+  "escala_y": 0.3333333333333333,
+  "radios": [
+    5,
+    45
+  ],
+  "cobertura_minima": 0.65,
+  "canny": [
+    15,
+    35
+  ],
+  "metodo": "Hough explicito: votos de centros guiados por gradiente para cada radio",
+  "limite": "Excluye circunferencias que salen de la imagen; admite oclusion parcial hasta la cobertura exigida"
+}

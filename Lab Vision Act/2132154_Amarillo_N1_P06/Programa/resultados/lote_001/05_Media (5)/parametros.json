@@ -1,0 +1,40 @@
+{
+  "distancia": 1.5,
+  "longitud": 40,
+  "salto": 4,
+  "min_inliers": 30,
+  "max_lineas": 30,
+  "iteraciones": 800,
+  "semilla": 42,
+  "votos": 40,
+  "max_picos": 500,
+  "canny": [
+    40,
+    100
+  ],
+  "gaussiano": [
+    5,
+    5
+  ],
+  "sigma": 1.2,
+  "clahe": {
+    "activado": true,
+    "clip_limit": 2,
+    "tile_grid": [
+      8,
+      8
+    ]
+  },
+  "max_lado": 1280,
+  "margen_lateral_fraccion": 0.104,
+  "margen_vertical_pixeles": 3,
+  "rho_resolucion": 1,
+  "theta_resolucion_grados": 1,
+  "nms_rho": 4,
+  "nms_theta": 2,
+  "muestreo": "Ninguno despues del redimensionamiento",
+  "zona_x_incluida": [
+    133,
+    1146
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "umbral_otsu": 133.0,
+  "umbral_crecimiento": 0,
+  "conectividad": 8,
+  "regiones": 2488,
+  "regiones_negras": 1704,
+  "regiones_blancas": 784,
+  "pixeles_blancos": 237057,
+  "pixeles_negros": 270543,
+  "pixeles_borde": 90612,
+  "pixeles_no_borde": 416988,
+  "porcentaje_borde": 17.851063829787233,
+  "pixel": {
+    "x": 300,
+    "y": 423,
+    "intensidad": 0,
+    "vecinos": [
+      {
+        "x": 299,
+        "y": 422,
+        "intensidad": 0,
+        "tipo": "ND",
+        "diferencia": 0
+      },
+      {
+        "x": 300,
+        "y": 422,
+        "intensidad": 0,
+        "tipo": "N4",
+        "diferencia": 0
+      },
+      {
+        "x": 301,
+        "y": 422,
+        "intensidad": 0,
+        "tipo": "ND",
+        "diferencia": 0
+      },
+      {
+        "x": 299,
+        "y": 423,
+        "intensidad": 0,
+        "tipo": "N4",
+        "diferencia": 0
+      },
+      {
+        "x": 301,
+        "y": 423,
+        "intensidad": 0,
+        "tipo": "N4",
+        "diferencia": 0
+      },
+      {
+        "x": 299,
+        "y": 424,
+        "intensidad": 0,
+        "tipo": "ND",
+        "diferencia": 0
+      },
+      {
+        "x": 300,
+        "y": 424,
+        "intensidad": 0,
+        "tipo": "N4",
+        "diferencia": 0
+      },
+      {
+        "x": 301,
+        "y": 424,
+        "intensidad": 0,
+        "tipo": "ND",
+        "diferencia": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Elipses\\Espacio.png",
+  "dimensiones_originales": [
+    775,
+    1200
+  ],
+  "dimensiones_procesadas": [
+    620,
+    960
+  ],
+  "coordenadas": "x=columna, y=fila, base cero en entrada.png",
+  "metodo": "Conica ajustada por SVD; validacion de tipo eliptico y cobertura",
+  "error_max": 0.12,
+  "cobertura_min": 0.55,
+  "limite_detecciones": 30,
+  "canny": [
+    60,
+    120
+  ],
+  "detecciones": 1
+}

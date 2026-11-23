@@ -1,0 +1,19 @@
+{
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Poligonos\\Fresa.jpg",
+  "dimensiones_originales": [
+    2848,
+    4272
+  ],
+  "dimensiones_procesadas": [
+    640,
+    960
+  ],
+  "coordenadas": "x=columna, y=fila, base cero en entrada.png",
+  "metodo": "Aproximacion poligonal Douglas-Peucker; no reconocimiento semantico",
+  "area_min": 60,
+  "tolerancia_fraccion_perimetro": 0.02,
+  "umbral_adaptativo_bloque": 31,
+  "umbral_adaptativo_C": 7,
+  "limite_detecciones": 200,
+  "detecciones": 122
+}

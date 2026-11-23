@@ -1,0 +1,18 @@
+{
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Esquinas\\Carro.jpeg",
+  "dimensiones_originales": [
+    1198,
+    1224
+  ],
+  "dimensiones_procesadas": [
+    940,
+    960
+  ],
+  "coordenadas": "x=columna, y=fila, base cero en entrada.png",
+  "metodo": "Matriz de segundo momento, det/traza (variante Noble)",
+  "calidad": 0.05,
+  "separacion": 10,
+  "limite_detecciones": 200,
+  "seleccion_imagen": "Carro elegido como ejemplo; no asignado expresamente por el profesor",
+  "detecciones": 23
+}

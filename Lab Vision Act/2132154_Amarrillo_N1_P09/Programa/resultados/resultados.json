@@ -1,0 +1,265 @@
+{
+  "ancho": 538,
+  "alto": 522,
+  "umbral": 100,
+  "area_min_componente": 2000,
+  "area_min_agujero": 1000,
+  "componentes_brutas": 8,
+  "componentes_descartadas": 4,
+  "regiones_cerradas_menores": 35,
+  "figuras": [
+    {
+      "id": 1,
+      "etiqueta": 1,
+      "tipo": "cuadrilatero",
+      "vertices_aproximacion": 4,
+      "area_pixeles": 9683,
+      "area_contorno": 37024.0,
+      "perimetro": 761.798989534378,
+      "circularidad": 0.8017009842041616,
+      "epsilon": 15.235979790687562
+    },
+    {
+      "id": 2,
+      "etiqueta": 2,
+      "tipo": "triangulo",
+      "vertices_aproximacion": 3,
+      "area_pixeles": 8338,
+      "area_contorno": 21928.0,
+      "perimetro": 682.6416971683502,
+      "circularidad": 0.591320944388198,
+      "epsilon": 13.652833943367005
+    },
+    {
+      "id": 3,
+      "etiqueta": 4,
+      "tipo": "hexagono",
+      "vertices_aproximacion": 6,
+      "area_pixeles": 8437,
+      "area_contorno": 31491.0,
+      "perimetro": 689.4701242446899,
+      "circularidad": 0.832463903915768,
+      "epsilon": 13.789402484893799
+    },
+    {
+      "id": 4,
+      "etiqueta": 5,
+      "tipo": "circulo",
+      "vertices_aproximacion": 8,
+      "area_pixeles": 7790,
+      "area_contorno": 29157.0,
+      "perimetro": 638.7838325500488,
+      "circularidad": 0.8979349368420709,
+      "epsilon": 12.775676651000976
+    }
+  ],
+  "agujeros": [
+    {
+      "id": 1,
+      "area_pixeles": 26946,
+      "x": 123.66937578861426,
+      "y": 119.91709344615157
+    },
+    {
+      "id": 2,
+      "area_pixeles": 13888,
+      "x": 392.79493087557603,
+      "y": 149.53333813364054
+    },
+    {
+      "id": 3,
+      "area_pixeles": 23355,
+      "x": 122.98651252408477,
+      "y": 393.2280882038107
+    },
+    {
+      "id": 4,
+      "area_pixeles": 21641,
+      "x": 392.80287417402155,
+      "y": 393.84926759391897
+    }
+  ],
+  "esquinas_harris": [
+    {
+      "id": 1,
+      "x": 393,
+      "y": 47,
+      "respuesta": 0.009267542511224747
+    },
+    {
+      "id": 2,
+      "x": 308,
+      "y": 201,
+      "respuesta": 0.008665765635669231
+    },
+    {
+      "id": 3,
+      "x": 477,
+      "y": 201,
+      "respuesta": 0.008486088365316391
+    },
+    {
+      "id": 4,
+      "x": 41,
+      "y": 38,
+      "respuesta": 0.007882087491452694
+    },
+    {
+      "id": 5,
+      "x": 205,
+      "y": 38,
+      "respuesta": 0.007882087491452694
+    },
+    {
+      "id": 6,
+      "x": 41,
+      "y": 201,
+      "respuesta": 0.006531853228807449
+    },
+    {
+      "id": 7,
+      "x": 205,
+      "y": 201,
+      "respuesta": 0.006531853228807449
+    },
+    {
+      "id": 8,
+      "x": 77,
+      "y": 475,
+      "respuesta": 0.003857916686683893
+    },
+    {
+      "id": 9,
+      "x": 77,
+      "y": 312,
+      "respuesta": 0.003691570833325386
+    },
+    {
+      "id": 10,
+      "x": 30,
+      "y": 387,
+      "respuesta": 0.0028225879650563
+    },
+    {
+      "id": 11,
+      "x": 169,
+      "y": 475,
+      "respuesta": 0.0027012471109628677
+    },
+    {
+      "id": 12,
+      "x": 28,
+      "y": 26,
+      "respuesta": 0.0024781569372862577
+    },
+    {
+      "id": 13,
+      "x": 169,
+      "y": 312,
+      "respuesta": 0.0024420996196568012
+    },
+    {
+      "id": 14,
+      "x": 216,
+      "y": 394,
+      "respuesta": 0.0018888273043558002
+    },
+    {
+      "id": 15,
+      "x": 495,
+      "y": 214,
+      "respuesta": 0.0017629637150093913
+    },
+    {
+      "id": 16,
+      "x": 28,
+      "y": 212,
+      "respuesta": 0.001544630853459239
+    },
+    {
+      "id": 17,
+      "x": 218,
+      "y": 212,
+      "respuesta": 0.001544630853459239
+    },
+    {
+      "id": 18,
+      "x": 217,
+      "y": 25,
+      "respuesta": 0.0015246252296492457
+    },
+    {
+      "id": 19,
+      "x": 177,
+      "y": 299,
+      "respuesta": 0.0014084919821470976
+    },
+    {
+      "id": 20,
+      "x": 69,
+      "y": 299,
+      "respuesta": 0.0014020203379914165
+    },
+    {
+      "id": 21,
+      "x": 392,
+      "y": 23,
+      "respuesta": 0.0010831301333382726
+    },
+    {
+      "id": 22,
+      "x": 289,
+      "y": 212,
+      "respuesta": 0.0006869666976854205
+    },
+    {
+      "id": 23,
+      "x": 296,
+      "y": 395,
+      "respuesta": 0.0004103176761418581
+    },
+    {
+      "id": 24,
+      "x": 68,
+      "y": 488,
+      "respuesta": 0.0003162926295772195
+    },
+    {
+      "id": 25,
+      "x": 178,
+      "y": 488,
+      "respuesta": 0.0003162926295772195
+    },
+    {
+      "id": 26,
+      "x": 16,
+      "y": 387,
+      "respuesta": 0.0002869394375011325
+    },
+    {
+      "id": 27,
+      "x": 230,
+      "y": 394,
+      "respuesta": 0.0002869394375011325
+    }
+  ],
+  "poligonos": 3,
+  "vertices_poligonales": 13,
+  "parametros": {
+    "harris_gaussiano": [
+      5,
+      5
+    ],
+    "harris_sigma": 1.2,
+    "harris_block": 5,
+    "harris_ksize": 3,
+    "harris_k": 0.04,
+    "harris_umbral_relativo": 0.01,
+    "distancia_min_esquinas": 8,
+    "epsilon_fraccion": 0.02,
+    "circularidad_circulo": 0.85,
+    "conectividad_objeto": 8,
+    "conectividad_fondo": 4
+  },
+  "nota": "Se excluyen componentes pequenas como la marca y el trazo interior. Los agujeros se miden sobre la mascara original, conservando las islas negras. Harris cuenta esquinas interiores y exteriores; no equivale al numero de vertices geometricos."
+}

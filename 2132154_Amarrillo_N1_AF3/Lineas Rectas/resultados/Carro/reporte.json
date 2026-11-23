@@ -1,0 +1,25 @@
+{
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Lineas Rectas\\Carro.jpeg",
+  "dimensiones_originales": [
+    1198,
+    1224
+  ],
+  "dimensiones_procesadas": [
+    940,
+    960
+  ],
+  "umbrales_canny": [
+    80,
+    160
+  ],
+  "longitud_minima": 60,
+  "votos_hough": 60,
+  "max_lineas": 20,
+  "semilla_ransac": 42,
+  "iteraciones_ransac": 600,
+  "tolerancia_orientacion_grados": 20,
+  "pixeles_borde": 6147,
+  "lineas_hough": 13,
+  "lineas_ransac": 20,
+  "coordenadas": "x=columna, y=fila, en entrada.png; base cero"
+}

@@ -1,0 +1,19 @@
+{
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Agujeros\\Prueba_agujeros.png",
+  "dimensiones_originales": [
+    300,
+    600
+  ],
+  "dimensiones_procesadas": [
+    300,
+    600
+  ],
+  "coordenadas": "x=columna, y=fila, base cero en entrada.png",
+  "metodo": "Crecimiento de fondo 4-conexo; se excluyen regiones que tocan el marco",
+  "conectividad_objeto": 8,
+  "conectividad_fondo": 4,
+  "umbral": 127,
+  "invertir": false,
+  "nota": "Prueba sintetica con 3 agujeros conocidos; no proporcionada por el profesor",
+  "detecciones": 3
+}

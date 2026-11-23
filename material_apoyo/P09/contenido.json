@@ -1,0 +1,45 @@
+{
+  "Objetivo": [
+    {"texto":"Utilizar los resultados de detección de figuras para encontrar esquinas, reconocer polígonos y determinar la existencia de agujeros en la imagen Poligonos.png."}
+  ],
+  "Marco Teórico": [
+    {"texto":"Una imagen digital representa intensidades en una cuadrícula de píxeles. Para estudiar figuras oscuras sobre fondo claro se obtiene una máscara binaria: el valor 255 identifica el objeto y 0 representa el fondo. El umbral determina qué tonos pertenecen a cada clase; por ello, el ruido, el suavizado de los bordes y los elementos decorativos pueden modificar las regiones obtenidas."},
+    {"texto":"Las componentes conexas agrupan píxeles que pueden alcanzarse mediante vecinos. En esta práctica se empleó conectividad 8 para los objetos y conectividad 4 para el fondo. Un agujero es una componente de fondo encerrada que no alcanza ningún borde de la imagen. Una isla oscura dentro de un agujero sigue siendo objeto y no debe sumarse al área del fondo. Esta relación entre interiores y exteriores se vincula con la jerarquía de contornos (OpenCV, s. f.-b)."},
+    {"texto":"Una esquina presenta variaciones de intensidad en dos direcciones. Harris utiliza la matriz M de productos de gradientes y la respuesta R = det(M) − k[tr(M)]². Los valores positivos elevados producen candidatos; después se aplican un umbral y una separación mínima. La respuesta depende de la escala, del ruido y de la discretización, por lo que un candidato no garantiza un vértice geométrico verdadero (OpenCV, s. f.-c)."},
+    {"texto":"Un polígono es una figura cerrada formada por segmentos. La aproximación Douglas–Peucker reduce los puntos de un contorno según una tolerancia ε. El área, el perímetro y los vértices permiten describir la forma (OpenCV, s. f.-a). Sin embargo, un círculo también puede aproximarse mediante segmentos: para evitar identificarlo como octágono se utilizó adicionalmente la circularidad C = 4πA/P². La clasificación obtenida depende de criterios numéricos explícitos y no constituye reconocimiento universal de figuras."}
+  ],
+  "Desarrollo": [
+    {"texto":"Se implementó el programa p09.py en Python con OpenCV y NumPy. Se utilizó Poligonos.png, de 538 × 522 píxeles, sin redimensionar. La imagen contiene un cuadrilátero de apariencia cuadrada, un triángulo, un hexágono, un círculo, un trazo pequeño dentro del cuadrilátero y una marca de aplicación en la esquina inferior derecha."},
+    {"imagen":"00_original.png","pie":"Figura 1. Imagen original utilizada en la práctica."},
+    {"texto":"Se convirtió la imagen a grises y se clasificaron como objeto los píxeles con intensidad menor o igual que 100. Se etiquetaron las componentes 8-conexas y se conservaron para el reconocimiento principal aquellas con al menos 2000 píxeles. No se borraron elementos de la imagen original: se guardaron la máscara completa y una máscara separada de las figuras principales. Los umbrales y las exclusiones quedaron registrados en resultados.json."},
+    {"texto":"Para encontrar esquinas, se suavizó la máscara de figuras principales con un filtro gaussiano de 5 × 5 y σ = 1.2. Se aplicó Harris con bloque de 5, apertura de Sobel de 3 y k = 0.04. Se seleccionaron máximos locales superiores al 1 % de la respuesta máxima y separados al menos 8 píxeles. Las coordenadas y respuestas se exportaron en esquinas.csv."},
+    {"texto":"Para detectar polígonos, se extrajo el contorno exterior de cada componente principal y se aproximó con ε = 0.02P. Se reconocieron contornos de tres, cuatro y seis vértices. Se clasificó como círculo el contorno con circularidad mayor o igual que 0.85 y al menos siete vértices en su aproximación. Los vértices del círculo no se contabilizaron como esquinas poligonales."},
+    {"texto":"Para determinar los agujeros, se analizó el fondo 4-conexo de la máscara completa. Se excluyeron regiones que tocaban el marco y regiones encerradas menores que 1000 píxeles. De esta manera se mantuvo el efecto de la isla oscura dentro del cuadrilátero sobre el área del agujero. Se exportaron imágenes de cada etapa, tablas CSV y resultados JSON."}
+  ],
+  "Cálculos y resultados": [
+    {"texto":"La imagen contiene N = 538 × 522 = 280836 píxeles. El análisis de componentes encontró 8 regiones oscuras; 4 superaron el área mínima para las figuras principales y 4 quedaron fuera del reconocimiento principal. Las cuatro componentes conservadas sumaron 34248 píxeles de objeto. Este valor corresponde al trazo oscuro y no al área encerrada por sus contornos."},
+    {"tabla":"figuras"},
+    {"texto":"La tabla muestra medidas del contorno exterior. El perímetro se calculó como la suma de distancias entre puntos consecutivos del contorno cerrado. El área geométrica puede expresarse mediante A = ½|Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|. Por tratarse de contornos discretos, esta área no coincide necesariamente con un conteo de píxeles."},
+    {"texto":"Para el cuadrilátero: ε = 0.02 × 761.798990 = 15.235980 píxeles y C = 4π(37024)/(761.798990)² = 0.801701. Para el círculo: ε = 0.02 × 638.783833 = 12.775677 píxeles y C = 4π(29157)/(638.783833)² = 0.897935. Su aproximación tuvo 8 vértices, pero cumplió el criterio circular y no se reportó como polígono."},
+    {"imagen":"05_poligonos.png","pie":"Figura 2. Tres polígonos reconocidos y un contorno clasificado como círculo."},
+    {"texto":"Se detectaron 3 polígonos con 4 + 3 + 6 = 13 vértices exteriores. El detector Harris produjo 27 candidatos: la inspección visual muestra candidatos en los bordes interiores y exteriores de los polígonos, además de una respuesta espuria en el círculo. Por ello, 27 candidatos Harris no significan 27 vértices geométricos. No se modificó ese resultado para hacerlo coincidir con el conteo esperado."},
+    {"imagen":"04_esquinas_harris.png","pie":"Figura 3. Los 27 candidatos Harris; se observa una respuesta adicional sobre el círculo."},
+    {"tabla":"agujeros"},
+    {"texto":"Se identificaron 4 agujeros principales, con un área total de 26946 + 13888 + 23355 + 21641 = 85830 píxeles de fondo encerrado. El centroide de cada agujero se calculó con x̄ = Σx/N e ȳ = Σy/N. Además, 35 pequeñas regiones cerradas quedaron por debajo del filtro de 1000 píxeles. No deben confundirse cuatro agujeros principales con la totalidad de regiones encerradas presentes en la máscara sin filtrado."},
+    {"imagen":"06_agujeros.png","pie":"Figura 4. Agujeros principales resaltados; la isla oscura interior permanece excluida de su área."},
+    {"texto":"Los resultados son reproducibles para la imagen y los parámetros registrados. La clasificación no demuestra exactitud general: modificar el umbral, el área mínima o ε puede alterar las componentes, los agujeros y los vértices. El programa también conserva los CSV de vértices, figuras, agujeros y esquinas para revisar los cálculos."}
+  ],
+  "Conclusiones": [
+    {"texto":"Kevin Gerardo Monroy Hernandez","negrita":true},
+    {"texto":"La práctica permitió relacionar los contornos con una descripción geométrica de las figuras. Se obtuvieron tres polígonos y trece vértices exteriores. La aproximación del círculo mostró que contar vértices por sí solo no basta para clasificar una figura, pues también produjo ocho puntos. Combinar esa aproximación con la circularidad permitió distinguirlo bajo los parámetros utilizados."},
+    {"texto":"Mariana Monserrath López Miranda","negrita":true},
+    {"texto":"El análisis mostró la importancia de separar la imagen original de las máscaras de procesamiento. El filtrado por área permitió concentrarse en las figuras principales sin ocultar que existían componentes pequeñas. Asimismo, los veintisiete candidatos Harris incluyeron una respuesta sobre el círculo, lo que evidenció que las esquinas detectadas requieren interpretación y no representan automáticamente vértices reales."},
+    {"texto":"Jared Israel Romero Palacios","negrita":true},
+    {"texto":"La detección de agujeros se apoyó en la conectividad del fondo y en su separación del marco. Se encontraron cuatro regiones principales con 85830 píxeles en conjunto. Conservar la isla oscura dentro del cuadrilátero evitó sumarla como fondo. Los registros de pequeñas regiones excluidas y de los parámetros utilizados permiten explicar los resultados y reconocer sus limitaciones."}
+  ],
+  "Bibliografía": [
+    {"texto":"OpenCV. (s. f.-a). Contour features. OpenCV-Python Tutorials. https://docs.opencv.org/4.13.0/dd/d49/tutorial_py_contour_features.html"},
+    {"texto":"OpenCV. (s. f.-b). Contours hierarchy. OpenCV-Python Tutorials. https://docs.opencv.org/4.13.0/d9/d8b/tutorial_py_contours_hierarchy.html"},
+    {"texto":"OpenCV. (s. f.-c). Harris corner detection. OpenCV-Python Tutorials. https://docs.opencv.org/4.13.0/dc/d0d/tutorial_py_features_harris.html"}
+  ]
+}

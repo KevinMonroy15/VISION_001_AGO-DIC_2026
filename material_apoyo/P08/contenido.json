@@ -1,0 +1,35 @@
+{
+ "Objetivo":[{"texto":"Identificar elipses en fotograma_550.png utilizando el método de cuerda tangente, después de obtener bordes y retirar elementos clasificados como rectas y círculos."}],
+ "Marco Teórico":[
+ {"texto":"Una elipse puede describirse mediante un centro, dos semiejes a y b y una orientación. En coordenadas locales, su ecuación es u²/a²+v²/b²=1. A diferencia de un círculo, sus semiejes no tienen la misma longitud. El reconocimiento digital depende del contraste, la continuidad del borde y las superposiciones."},
+ {"texto":"El método de cuerda tangente utiliza dos puntos P y Q del contorno. Sus tangentes se intersectan en T y el punto medio de la cuerda es M=(P+Q)/2. El centro de la elipse pertenece a la recta TM. Varias parejas permiten estimar el centro mediante la intersección aproximada de dichas rectas. Esta propiedad geométrica se describe en Ringot (s. f.)."},
+ {"texto":"En esta implementación las tangentes son perpendiculares al gradiente Sobel. Cada recta TM se expresa como n·C=n·M, con normal unitaria n y centro desconocido C. El sistema sobredeterminado se resuelve por mínimos cuadrados y se descartan rectas con residuos elevados. Con el centro fijo se ajusta A·x²+2B·xy+D·y²=1; los autovalores positivos de la matriz [[A,B],[B,D]] producen los semiejes como sus raíces inversas. El centro procede de cuerda tangente, no de una llamada a fitEllipse."}
+ ],
+ "Desarrollo":[
+ {"texto":"Se implementó p08.py como programa independiente con Python, OpenCV y NumPy. Se utilizó el fotograma de 1920×1080 píxeles sin redimensionar. La conversión a grises fue seguida por suavizado gaussiano de 5×5, sigma 1, y Canny con umbrales 5 y 15."},
+ {"imagen":"original.png","pie":"Figura 1. Fotograma original utilizado para P08."},
+ {"texto":"Se detectaron segmentos mediante Hough probabilística, con resolución de un píxel y un grado, umbral de 80 votos, longitud mínima 150 y separación máxima 12 píxeles. Se retiraron sus franjas con grosor 3 del mapa de bordes. Esta operación rompe también partes de elipses que cruzan las líneas."},
+ {"imagen":"sin_rectas.png","pie":"Figura 2. Bordes después de retirar las franjas de los segmentos rectos."},
+ {"texto":"Para tratar esos huecos se interpolaron localmente las franjas en la imagen suavizada mediante inpaint de Telea, radio 3, y se recalcularon los bordes. Esta etapa es una estimación del contenido oculto, no una observación adicional; puede introducir errores. El mapa reconstruida.png se guarda por separado para documentar la intervención."},
+ {"texto":"Sobre los contornos reconstruidos se ajustaron círculos por mínimos cuadrados. Se aceptaron radios entre 8 y 60, error radial relativo medio menor que 0.035 y cobertura angular mínima de 0.85. Se retiraron los contornos clasificados y se aplicó cuerda tangente a los restantes."},
+ {"imagen":"sin_rectas_circulos.png","pie":"Figura 3. Mapa reconstruido después del filtrado de círculos."},
+ {"texto":"Se exigieron al menos 40 puntos por contorno y seis rectas válidas para el centro. Los candidatos debían cumplir: semieje mayor entre 10 y 100 píxeles, menor al menos 6, razón b/a entre 0.25 y 0.90, error radial medio máximo 0.08, cobertura mínima 0.75 y residuo medio del centro máximo 3 píxeles. Se eliminaron duplicados cercanos. Los parámetros, parejas P,Q, intersecciones T, puntos medios M y coeficientes se guardaron en resultados.json; elipses.csv contiene las medidas finales."}
+ ],
+ "Cálculos y resultados":[
+ {"texto":"El tamaño del fotograma es 1920×1080=2073600 píxeles. La ejecución final clasificó 109 segmentos rectos y 7 círculos, y aceptó 86 candidatos a elipse. Los segmentos de Hough pueden representar partes repetidas de una misma línea; su cantidad no equivale al número de rectas físicas distintas."},
+ {"texto":"Ejemplo real, candidato 2: centro (607.269085,1066.050734), a=28.674640 píxeles, b=18.442523 píxeles y orientación 179.410103 grados. Su razón b/a es aproximadamente 0.6432. El error radial relativo medio fue 0.016023, la cobertura 0.777778 y el residuo medio del centro 0.723156 píxeles, con 27 rectas aceptadas para estimarlo. La figura se encuentra cerca del margen inferior y su cobertura es parcial."},
+ {"texto":"El error se calcula como el promedio de |sqrt((u/a)²+(v/b)²)−1| sobre los puntos del contorno. La cobertura corresponde a la fracción de 36 sectores angulares ocupados. Para el candidato 2 se ocuparon 28 sectores: 28/36=0.777778. Estas métricas indican ajuste al contorno procesado; no constituyen una medida de exactitud frente a anotaciones manuales."},
+ {"imagen":"elipses.png","pie":"Figura 4. Los 86 candidatos a elipse aceptados, identificados sobre la imagen original."},
+ {"texto":"La inspección muestra detecciones en numerosos óvalos aislados. Persisten pérdidas en figuras superpuestas, muy tenues, casi circulares y cortadas por el marco. Algunas regiones pequeñas pueden ser aceptadas como elipses aunque correspondan a fragmentos. No se afirma que las 86 detecciones sean todas correctas ni que representen todas las elipses visibles. La interpolación de las franjas puede alterar las medidas, por lo que se conservan los bordes previos y posteriores."},
+ {"texto":"Se comprobó la geometría con una elipse sintética de centro (100,80) y semiejes 40 y 20. La estimación recuperó el centro y ambos semiejes con error inferior a 0.1 píxeles. Esta prueba verifica el cálculo geométrico en un caso controlado y no sustituye una evaluación de precisión sobre el fotograma."}
+ ],
+ "Conclusiones":[
+ {"texto":"Kevin Gerardo Monroy Hernandez","negrita":true},
+ {"texto":"La propiedad de cuerda tangente permitió calcular centros a partir de las tangentes y los puntos medios de cuerdas. El ajuste posterior produjo semiejes y orientación. La prueba controlada verificó la formulación, mientras que el fotograma evidenció la dependencia del método respecto a la calidad de los bordes."},
+ {"texto":"Mariana Monserrath López Miranda","negrita":true},
+ {"texto":"Retirar rectas evita que sus puntos participen directamente en el reconocimiento, pero también interrumpe contornos que las cruzan. La interpolación local permitió recuperar parte de esa continuidad. Registrar esta operación es necesario porque sus píxeles son estimados y pueden afectar los resultados."},
+ {"texto":"Jared Israel Romero Palacios","negrita":true},
+ {"texto":"Los 86 candidatos obtenidos deben interpretarse junto con las limitaciones de contraste, superposición y cobertura. Los umbrales de error y geometría permiten filtrar candidatos, pero no garantizan un reconocimiento completo. Las coordenadas y cálculos exportados facilitan revisar cada resultado y distinguir las detecciones de las figuras omitidas."}
+ ],
+ "Bibliografía":[{"texto":"Ringot. (s. f.). Applications [documento técnico, explicación geométrica de la detección de elipses]. Repositorio RCIN. https://rcin.org.pl/Content/67384/WA727_29304_56175_Ringot-Applications.pdf"}]
+}

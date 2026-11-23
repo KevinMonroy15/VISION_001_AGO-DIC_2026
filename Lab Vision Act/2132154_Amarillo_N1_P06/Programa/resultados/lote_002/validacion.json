@@ -1,0 +1,8 @@
+{
+  "pruebas_ejecutadas": 9,
+  "fallos": 0,
+  "errores": 0,
+  "exito": true,
+  "codigo_coincide_con_ejecucion": true,
+  "alcance": "Geometria sintetica y verificacion de datos exportados para las 15 imagenes; no mide exactitud contra anotacion manual."
+}

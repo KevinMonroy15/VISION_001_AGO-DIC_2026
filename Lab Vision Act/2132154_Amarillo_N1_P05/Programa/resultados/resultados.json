@@ -1,0 +1,76 @@
+{
+  "imagen": "wpt_Scarlet-Macaw_1092-47.jpg",
+  "ancho": 600,
+  "alto": 846,
+  "umbral": 10,
+  "regiones": 62324,
+  "pixeles_totales": 507600,
+  "pixeles_borde": 354906,
+  "pixeles_no_borde": 152694,
+  "porcentaje_borde": 69.91843971631205,
+  "pixel": {
+    "x": 300,
+    "y": 423,
+    "intensidad": 8,
+    "vecinos": [
+      {
+        "x": 299,
+        "y": 422,
+        "intensidad": 6,
+        "tipo": "ND",
+        "diferencia": 2
+      },
+      {
+        "x": 300,
+        "y": 422,
+        "intensidad": 12,
+        "tipo": "N4",
+        "diferencia": 4
+      },
+      {
+        "x": 301,
+        "y": 422,
+        "intensidad": 13,
+        "tipo": "ND",
+        "diferencia": 5
+      },
+      {
+        "x": 299,
+        "y": 423,
+        "intensidad": 7,
+        "tipo": "N4",
+        "diferencia": 1
+      },
+      {
+        "x": 301,
+        "y": 423,
+        "intensidad": 8,
+        "tipo": "N4",
+        "diferencia": 0
+      },
+      {
+        "x": 299,
+        "y": 424,
+        "intensidad": 9,
+        "tipo": "ND",
+        "diferencia": 1
+      },
+      {
+        "x": 300,
+        "y": 424,
+        "intensidad": 9,
+        "tipo": "N4",
+        "diferencia": 1
+      },
+      {
+        "x": 301,
+        "y": 424,
+        "intensidad": 10,
+        "tipo": "ND",
+        "diferencia": 2
+      }
+    ]
+  },
+  "criterio": "Crecimiento 8-conexo con referencia fija de la semilla. Borde si algun vecino valido tiene otra etiqueta. No se considera borde el marco por si solo.",
+  "orden": "Semillas y candidatos por fila y columna. Sin redimensionar."
+}

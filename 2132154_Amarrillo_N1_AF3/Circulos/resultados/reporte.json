@@ -1,0 +1,22 @@
+{
+  "entrada": "C:\\Users\\Kevin\\OneDrive\\Escritorio\\VISION_001_AGO-DIC_2026\\2132154_Amarrillo_N1_AF3\\Circulos\\Infinity room.jpg",
+  "dimensiones_originales": [
+    630,
+    1023
+  ],
+  "dimensiones_procesadas": [
+    591,
+    960
+  ],
+  "coordenadas": "x=columna, y=fila, base cero en entrada.png",
+  "metodo": "Hough de centros y radios guiado por gradiente",
+  "radio_min": 5,
+  "radio_max": 45,
+  "cobertura_minima": 0.72,
+  "limite_detecciones": 200,
+  "canny": [
+    60,
+    120
+  ],
+  "detecciones": 200
+}

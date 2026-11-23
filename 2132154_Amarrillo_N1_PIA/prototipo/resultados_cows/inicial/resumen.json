@@ -1,0 +1,51 @@
+{
+  "dataset": "COW_MOTS",
+  "metodo": "baseline saturacion HSV + firma de color DCT + kNN + seguimiento geometrico",
+  "unidades": "Color PNG, no Celsius",
+  "ancho_maximo": 680,
+  "umbral_saturacion": 60,
+  "k": 11,
+  "train_secuencias": [
+    "0000",
+    "0001",
+    "0002",
+    "0006",
+    "0007"
+  ],
+  "train_paso": 20,
+  "train_muestras": 2649,
+  "train_positivas": 584,
+  "evaluacion": [
+    {
+      "secuencia": "0003",
+      "frames": 100,
+      "tp": 1656,
+      "fp": 153,
+      "fn": 514,
+      "precision": 0.9154228855721394,
+      "recall": 0.7631336405529954,
+      "iou_pixeles": 0.9150333862927839,
+      "tracks_creados": 28
+    },
+    {
+      "secuencia": "0005",
+      "frames": 61,
+      "tp": 123,
+      "fp": 159,
+      "fn": 177,
+      "precision": 0.43617021276595747,
+      "recall": 0.41,
+      "iou_pixeles": 0.3798984628028331,
+      "tracks_creados": 42
+    }
+  ],
+  "iou_minimo": 0.5,
+  "limites": [
+    "No reproduce firma termica radiometrica del articulo",
+    "Negativos de fondo, no diversidad de objetos no animales",
+    "Matching greedy de mascaras, no evaluador MOTS oficial",
+    "Seguimiento sin validar identidad",
+    "Vacas juntas pueden fusionarse; cuenta detecciones por frame, no individuos unicos",
+    "Sin ajuste de parametros sobre testing; falta validacion externa"
+  ]
+}
